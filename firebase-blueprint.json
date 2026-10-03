@@ -1,0 +1,65 @@
+{
+  "entities": {
+    "account": {
+      "title": "Account",
+      "description": "An X profile account managed by the main account user",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique account ID" },
+        "name": { "type": "string", "description": "Display name of the account", "maxLength": 50 },
+        "handle": { "type": "string", "description": "Twitter handle without @", "maxLength": 30 },
+        "avatarUrl": { "type": "string", "description": "Avatar image URL or preset identifier" },
+        "bio": { "type": "string", "description": "Profile biography", "maxLength": 160 },
+        "isMain": { "type": "boolean", "description": "Whether this is the main master account" },
+        "totalTimeSeconds": { "type": "number", "description": "Total accumulated stopwatch seconds" },
+        "createdAt": { "type": "string", "description": "Creation timestamp in ISO format" }
+      },
+      "required": ["id", "name", "handle", "isMain", "totalTimeSeconds", "createdAt"]
+    },
+    "timeLog": {
+      "title": "TimeLog",
+      "description": "Stopwatch session logged for an account",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique log ID" },
+        "accountId": { "type": "string", "description": "Target account ID" },
+        "durationSeconds": { "type": "number", "description": "Duration recorded in seconds" },
+        "note": { "type": "string", "description": "Optional session note or label", "maxLength": 100 },
+        "timestamp": { "type": "string", "description": "Timestamp when the session was saved" }
+      },
+      "required": ["id", "accountId", "durationSeconds", "timestamp"]
+    },
+    "tweet": {
+      "title": "Tweet",
+      "description": "A tweet/post published by an account",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique tweet ID" },
+        "accountId": { "type": "string", "description": "Author account ID" },
+        "accountName": { "type": "string", "description": "Author display name", "maxLength": 50 },
+        "accountHandle": { "type": "string", "description": "Author handle", "maxLength": 30 },
+        "accountAvatar": { "type": "string", "description": "Author avatar URL" },
+        "content": { "type": "string", "description": "Tweet body content", "maxLength": 280 },
+        "imageUrl": { "type": "string", "description": "Attached image URL or base64" },
+        "likes": { "type": "number", "description": "Like counter" },
+        "retweets": { "type": "number", "description": "Retweet counter" },
+        "createdAt": { "type": "string", "description": "Timestamp in ISO format" }
+      },
+      "required": ["id", "accountId", "accountName", "accountHandle", "content", "likes", "retweets", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/accounts/{accountId}": {
+      "schema": { "$ref": "#/entities/account" },
+      "description": "Collection of managed user profiles/accounts"
+    },
+    "/accounts/{accountId}/timeLogs/{logId}": {
+      "schema": { "$ref": "#/entities/timeLog" },
+      "description": "Stopwatch activity logs for an individual account"
+    },
+    "/tweets/{tweetId}": {
+      "schema": { "$ref": "#/entities/tweet" },
+      "description": "Public timeline feed of posts"
+    }
+  }
+}

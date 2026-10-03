@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isValidString(str, minLen, maxLen) {
+      return str is string && str.size() >= minLen && str.size() <= maxLen;
+    }
+
+    // Accounts collection
+    match /accounts/{accountId} {
+      allow read: if true;
+      allow write: if true;
+
+      // Subcollection for account time logs
+      match /timeLogs/{logId} {
+        allow read: if true;
+        allow write: if true;
+      }
+    }
+
+    // Tweets collection
+    match /tweets/{tweetId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Test collection for verifying connection
+    match /test/{docId} {
+      allow read, write: if true;
+    }
+  }
+}

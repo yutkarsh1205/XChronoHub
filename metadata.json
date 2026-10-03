@@ -1,0 +1,6 @@
+{
+  "name": "X Chrono Hub",
+  "description": "Phone-optimized X clone featuring multi-account management, dedicated stopwatches, time logging, and tweet publishing powered by Firebase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
